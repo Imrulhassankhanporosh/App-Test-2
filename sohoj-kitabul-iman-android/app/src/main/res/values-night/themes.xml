@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone in dark mode: the book follows it, same as the web version. -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/slate_950</item>
+        <item name="android:colorPrimary">@color/emerald</item>
+        <item name="android:colorPrimaryDark">@color/emerald</item>
+        <item name="android:colorAccent">@color/emerald</item>
+        <item name="android:statusBarColor">@color/emerald</item>
+        <item name="android:navigationBarColor">@color/emerald</item>
+    </style>
+</resources>

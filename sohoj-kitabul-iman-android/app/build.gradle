@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing for the Play Store upload. The keystore stays on your computer / in GitHub Secrets,
+// never inside the project. Values come from keystore.properties (local) or environment variables (GitHub Actions).
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) { ksFile.withInputStream { ksProps.load(it) } }
+def ksPath = ksProps['storeFile'] ?: System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'com.sohojkitabuliman.app'
+    compileSdk 36
+
+    defaultConfig {
+        // Your app's permanent ID on Google Play. Change it BEFORE the first upload; it can never change afterwards.
+        applicationId 'com.sohojkitabuliman.app'
+        minSdk 24
+        targetSdk 36
+        // Raise versionCode by 1 for every new upload to Play (2, 3, 4 ...). versionName is what users see.
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (ksPath && file(ksPath).exists()) {
+            release {
+                storeFile file(ksPath)
+                storePassword ksProps['storePassword'] ?: System.getenv('KEYSTORE_PASSWORD')
+                keyAlias ksProps['keyAlias'] ?: System.getenv('KEY_ALIAS')
+                keyPassword ksProps['keyPassword'] ?: System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingConfigs.findByName('release')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
