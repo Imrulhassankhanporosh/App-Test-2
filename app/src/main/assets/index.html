@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file: data:">
+<title>সহজ কিতাবুল ঈমান</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header id="bar"><button id="back" class="ib" aria-label="পেছনে"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h1 id="ttl"></h1>
+<button id="bSearch" class="ib" aria-label="খুঁজুন"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+<button id="bMarks" class="ib" aria-label="বুকমার্ক তালিকা"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+<button id="bAa" class="ib aa" aria-label="লেখার আকার ও রং">অ</button></header>
+<div id="prog"><i></i></div>
+<main id="view" tabindex="-1"></main>
+<div id="act" role="toolbar" aria-label="অনুচ্ছেদ"><button data-a="mark">বুকমার্ক</button><button data-a="copy">কপি</button><button data-a="share">শেয়ার</button></div>
+<div id="shade"></div><section id="sheet" role="dialog" aria-modal="true"></section><div id="toast" role="status"></div>
+<script src="book.js"></script><script src="app.js"></script></body></html>
